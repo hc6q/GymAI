@@ -53,3 +53,35 @@ label{font-weight:600}label>input[type=checkbox]{display:inline-block;margin:0 5
 input[hidden]{display:none}
 @media(max-width:700px){header{padding:14px 16px 0;display:block}nav{margin-top:8px;gap:20px}nav a{padding:12px 0;min-height:44px}main{margin:24px auto;padding-bottom:40px}.card{grid-template-columns:1fr 2fr;gap:6px 12px;padding:16px}.card ul,.card .pill{grid-column:2}.panel{padding:16px}.two:has(#chat){grid-template-columns:1fr}.entry .actions{max-width:100%}.session-set button{padding:6px}.row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Interaction and responsive refinements */
+:root{--surface-hover:#edf3fa;--focus:#24558a;--control-height:44px}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+main,.panel,.entry>div,.card>*{min-width:0}
+h1,h2,h3{overflow-wrap:anywhere}
+.card{position:relative;grid-template-columns:112px minmax(0,1fr) minmax(0,1.65fr) 16px}
+.card::after{content:"";width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);grid-column:4;grid-row:1;align-self:center}
+.card:focus-visible{outline-offset:-4px}
+.card ul:empty::before{content:"Nenhum exercício cadastrado";color:var(--muted);font-size:14px}
+button,.button{min-height:var(--control-height);touch-action:manipulation;transition:background-color .12s,border-color .12s}
+button:active:not(:disabled),.button:active{background:#dce6f1}
+button.primary:active:not(:disabled){background:#173c63}
+button.danger:hover{background:#fff1f1;border-color:var(--red)}
+button:disabled{cursor:not-allowed}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+input[type=file]{max-width:100%}
+input,select,textarea{min-width:0}
+.formgrid,.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compact{grid-template-columns:repeat(4,minmax(0,1fr))}
+.session-set{grid-template-columns:65px minmax(0,1fr) minmax(0,1fr) 48px 46px}
+.session-set.done{box-shadow:inset 3px 0 #286448}
+.session-set button{min-width:0}
+.entry>div:first-child{overflow-wrap:anywhere}
+.preview,.bubble,.ai-response{overflow-wrap:anywhere}
+.ai-response{max-width:75ch}
+.ai-response pre{white-space:pre;overflow-x:auto}
+.ai-response a{text-decoration:underline;text-underline-offset:3px}
+.chart{height:auto;aspect-ratio:800/210}
+#toast{width:max-content;text-align:center}
+@media(max-width:700px){nav{scroll-padding-inline:8px}nav a{flex-shrink:0} .card{grid-template-columns: minmax(0,1fr) 16px;gap:6px 12px}.card .day,.card h3,.card ul,.card .pill{grid-column:1}.card::after{grid-column:2;grid-row:2}.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.session-set{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 44px 44px}.login form{padding:20px}input,select,textarea{font-size:16px}}
+@media(max-width:360px){.panel{padding:12px}.session-set{gap:3px;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 40px 40px}}
