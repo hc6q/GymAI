@@ -222,3 +222,28 @@ button:is([data-done],[data-drop],[data-remove],[data-up],[data-down])::before{p
 @media(max-width:700px){.session-set{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 44px 44px}}
 @media(max-width:360px){.session-set{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 44px 44px}}
 @media(forced-colors:active){*{scrollbar-color:auto}button:is([data-done],[data-drop],[data-remove],[data-up],[data-down]){line-height:1}}
+
+/* Motion: short, interruptible feedback and adaptive navigation. */
+:root{--motion-ease:cubic-bezier(.32,.72,0,1);--motion-page:340ms;--motion-feedback:160ms}
+@keyframes view-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes picker-enter{from{opacity:0;scale:.98}to{opacity:1;scale:1}}
+@keyframes message-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes completion-feedback{0%{scale:.82}100%{scale:1}}
+button,.button,header nav a,.card{transition:background-color var(--motion-feedback) ease,border-color var(--motion-feedback) ease,color var(--motion-feedback) ease,transform var(--motion-feedback) var(--motion-ease)}
+button:not(:disabled):active,.button:active{transform:scale(.97)}
+header nav a:active{transform:scale(.97)}
+input,select,textarea{transition:border-color var(--motion-feedback) ease,background-color var(--motion-feedback) ease}
+input[type=checkbox]::after{transition:scale var(--motion-feedback) var(--motion-ease);scale:.8}
+input[type=checkbox]:checked::after{scale:1}
+#toast{transition:opacity 180ms ease,translate 300ms var(--motion-ease);translate:0 6px}
+#toast.show{translate:0 0}
+@supports (appearance:base-select) and selector(::picker(select)){
+select::picker(select){transform-origin:center top}
+select:open::picker(select){animation:picker-enter 300ms var(--motion-ease) both}
+select::picker-icon{transition:transform 180ms var(--motion-ease)}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+select::picker(select),select::picker-icon{animation:none!important;transition:none!important}
+button:not(:disabled):active,.button:active,header nav a:active{transform:none}
+}
