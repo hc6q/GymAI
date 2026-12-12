@@ -85,3 +85,22 @@ input,select,textarea{min-width:0}
 #toast{width:max-content;text-align:center}
 @media(max-width:700px){nav{scroll-padding-inline:8px}nav a{flex-shrink:0} .card{grid-template-columns: minmax(0,1fr) 16px;gap:6px 12px}.card .day,.card h3,.card ul,.card .pill{grid-column:1}.card::after{grid-column:2;grid-row:2}.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.session-set{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 44px 44px}.login form{padding:20px}input,select,textarea{font-size:16px}}
 @media(max-width:360px){.panel{padding:12px}.session-set{gap:3px;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 40px 40px}}
+
+/* Theme preferences */
+.theme-picker{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.theme-picker select{width:auto;min-height:36px;padding:5px 8px;font-size:14px}
+.login .theme-picker{justify-content:flex-end;margin-bottom:12px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#11161e;--card:#1b2430;--card2:#263241;--line:#39495b;--text:#e7edf5;--muted:#aebdce;--accent:#8bbcf1;--red:#f3a3a8;--surface-hover:#26384c;--focus:#8bbcf1}
+:root[data-theme=dark] header,:root[data-theme=dark] button,:root[data-theme=dark] .button,:root[data-theme=dark] input,:root[data-theme=dark] select,:root[data-theme=dark] textarea{background:var(--card);color:var(--text)}
+:root[data-theme=dark] .card:hover,:root[data-theme=dark] button:hover,:root[data-theme=dark] .button:hover{background:var(--surface-hover)}
+:root[data-theme=dark] button.primary,:root[data-theme=dark] .login form button{background:var(--accent);color:#10243b;border-color:var(--accent)}
+:root[data-theme=dark] button.primary:hover,:root[data-theme=dark] .login form button:hover{background:#b0d4fa}
+:root[data-theme=dark] button.danger{color:var(--red)}
+:root[data-theme=dark] button.danger:hover{background:#492c35}
+:root[data-theme=dark] .pill,:root[data-theme=dark] .bubble.me{background:#294360;color:#d5e8ff}
+:root[data-theme=dark] .bubble,:root[data-theme=dark] .preview{background:var(--card2)}
+:root[data-theme=dark] .ai-response{background:transparent}
+:root[data-theme=dark] .session-set.done{background:#203e34;box-shadow:inset 3px 0 #79c8a2}
+:root[data-theme=dark] #toast{background:#dce8f5;color:#15253a}
+:root[data-theme=dark] :focus-visible{outline-color:var(--focus)}
+@media(max-width:700px){header .theme-picker{margin:8px 0 12px}.theme-picker select{font-size:16px}}
