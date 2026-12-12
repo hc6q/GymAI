@@ -146,3 +146,22 @@ body{font-size:1.0625rem}h1{font-size:2.125rem}.card{padding:16px}.panel{padding
 #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){header nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}.panel,.grid{border:1px solid var(--line)}}
+
+/* Customizable native pickers: preserve form and keyboard behavior. */
+select{appearance:none;-webkit-appearance:none;padding-inline:14px 40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23606068' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 10 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:20px;cursor:pointer}
+:root[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b2b2ba' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 10 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:20px}
+.theme-picker select{padding:8px 30px 8px 12px;margin:0;min-height:40px;background-position:right 6px center}
+select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@supports (appearance:base-select) and selector(::picker(select)){
+select,select::picker(select){appearance:base-select}
+select,:root[data-theme=dark] select{background-image:none;padding-inline:14px;align-items:center;gap:10px}
+.theme-picker select{padding-inline:12px}
+select::picker-icon{color:var(--muted);font-size:14px;transition:rotate .15s}
+select:open::picker-icon{rotate:180deg}
+select::picker(select){margin-block:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);box-shadow:0 12px 32px #0003;max-height:min(340px,50dvh);overflow:auto;scrollbar-width:thin}
+select option{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:40px;border-radius:8px;font-size:.9375rem;white-space:normal;color:var(--text)}
+select option::checkmark{order:1;margin-inline-start:auto;color:var(--accent)}
+select option:checked{background:var(--selected);color:var(--accent);font-weight:600}
+select option:hover,select option:focus-visible{background:var(--surface-hover);outline:none}
+select option:disabled{opacity:.5}
+}
